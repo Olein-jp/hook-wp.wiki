@@ -98,3 +98,107 @@ h1 {
 - 今日の方法が明日のために正しいかどうか、自問自答し続けなければならない
 
 ### テーマ作成者のためのツールやテクニック
+
+- ブロックレベルでは、テーマの作者はあまりコントロールできません。
+- 技術的には、カスタム CSS を大量に記述して WordPress コア部分の動作を覆すことは可能ですが、多くの場合、そのシナリオは避けた方が良い
+- 次のメジャーアップデートで、せっかく書いたものが一掃されてしまう可能性があるからです
+- 特に Group、Row、Stack、Columns などのコンテナ/レイアウトブロックに当てはまります。
+- ほぼ全てのシナリオで、一般的な経験則は、WordPress が提供するもので作業することです
+- これらのブロックとそのサポート機能は、新しいリリースごとに強力になっています
+- テーマ作者が最もコントロールできるのは、タイポグラフィーとスペーシングのプリセットを利用した theme.json の中
+
+### 流体タイポグラフィ
+
+- WordPress 6.1 では、theme.json による組み込みの流体タイポグラフィサイズサポートが導入された
+- これにより、テーマ開発者は指定した範囲内のカスタムサイズを登録して、スクリーンサイズに応じて拡大・縮小することができ、WordPress は裏で複雑な計算をすべて処理する
+- テーマ作者は、すべてのサイズを fluid に設定したり、個々のサイズに対してこの機能を有効／無効にしたりすることができる
+- 以下の theme.json コードは、 TT3 の例を再構築したもの
+- `settings.typography.fontSize` プロパティを介して設定できる３つの例を示しています
+
+```json
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "typography": {
+      "fluid": true,
+      "fontSizes": [
+        {
+          "fluid": {
+            "min": "1rem",
+            "max": "1.125rem"
+          },
+          "size": "1.125rem",
+          "slug": "medium"
+        },
+        {
+          "fluid": {
+            "min": "1.75rem",
+            "max": "1.875rem"
+          },
+          "size": "1.75rem",
+          "slug": "large"
+        },
+        {
+          "fluid": false,
+          "size": "2.25rem",
+          "slug": "x-large"
+        }
+      ]
+    }
+  }
+}
+```
+
+- ユーザーから見ると、UI 上では通常のサイズ選択と同じようにみえるでしょう
+
+![https://developer.wordpress.org/news/files/2023/02/fluid-font-sizes-1536x800.jpg](https://developer.wordpress.org/news/files/2023/02/fluid-font-sizes-1536x800.jpg)
+
+- しかし、フォントサイズの大きさや小ささの見え方は、全ての画面サイズに依存します
+- これは、読者が閲覧するデバイスに合わせて自然に流れるようなタイポグラフィを実現する上で、大きなメリットになります
+
+### 流体スペーシング
+
+- WordPress には、フォントサイズのような流動的なスペーシングシステムは、最初から含まれていません
+- これは、流体マージン、パディング、ギャップオプションを作成するために `clamp()` を使用するなど、彼らが選択した任意の有効な CSS 値を追加できることを意味する
+- TT3 は、theme.json の `settings.spacing.spacingSizes` 設定を使用して、流体スペーシングプリセットを実装する方法を確固たる例として役立ちます
+
+```json
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "spacing": {
+      "spacingScale": {
+        "steps": 0
+      },
+      "spacingSizes": [
+        {
+          "size": "clamp(1.5rem, 5vw, 2rem)",
+          "slug": "30",
+          "name": "1"
+        },
+        {
+          "size": "clamp(1.8rem, 1.8rem + ((1vw - 0.48rem) * 2.885), 3rem)",
+          "slug": "40",
+          "name": "2"
+        },
+        {
+          "size": "clamp(2.5rem, 8vw, 4.5rem)",
+          "slug": "50",
+          "name": "3"
+        }
+      ]
+    }
+  }
+}
+```
+
+- `clamp()` の値を K さんするオンラインツールがいくつかありますし、Smashing Magazine の clamp チュートリアルのように、自分で計算するための公式もあります。
+- カスタムプリセットを追加すると、エンドユーザーがマージン、パディング、ギャップのいずれかのオプションをサポートするブロックの UI で調整するためのシンプルなスライダーを提供することでうまく機能する
+
+![https://developer.wordpress.org/news/files/2023/02/fluid-spacing-1536x800.jpg](https://developer.wordpress.org/news/files/2023/02/fluid-spacing-1536x800.jpg)
+
+- ユーザーは、この奇妙な値が何であるかを気にする必要がありません。
+- 訪問者がどのような画面サイズから見ているかに関係なく、単に機能する
+- テーマ制作者にとっては、既存の CSS の機能を WordPress のグローバルスタイルシステムに統合する強力な方法になります。
