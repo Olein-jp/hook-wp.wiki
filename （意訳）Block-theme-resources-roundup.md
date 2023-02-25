@@ -78,3 +78,36 @@ WordPress のテンプレート階層を理解することは、WordPress のテ
 - 📰 [theme.json とブロック単位のスタイルを活用し、より高性能なテーマを実現](https://developer.wordpress.org/news/2022/12/leveraging-theme-json-and-per-block-styles-for-more-performant-themes/)
 - 💻 [パディング、マージン、ブロックギャップにわたるプリセットの紹介](https://make.wordpress.org/core/2022/10/07/introduction-of-presets-across-padding-margin-and-block-gap/)
 - 💻 [WordPress 6.1 での流動的フォントサイズ](https://make.wordpress.org/core/2022/10/03/fluid-font-sizes-in-wordpress-6-1/)
+
+### Markup / selectors / custom CSS
+
+WordPress のサイトは、主に HTML と CSS で構成されています。
+
+- 📽️ [Hallway Hangout：ブロックテーマにおける CSS の将来性](https://wordpress.tv/2022/12/02/hallway-hangout-future-of-css-in-block-themes/)
+- 📰 [WordPress 6.1 におけるレイアウトクラスの段階的説明](https://developer.wordpress.org/news/2023/01/a-walk-through-of-layout-classes-in-wordpress-6-1/)
+
+### Block patterns
+
+- 📄 [ブロックパターン](https://developer.wordpress.org/themes/advanced-topics/block-patterns/)
+- 💻 [WordPress 6.0 におけるページ作成パターン](https://make.wordpress.org/core/2022/05/03/page-creation-patterns-in-wordpress-6-0/)
+- 💻 [WordPress 6.0 のパターンやテーマを扱うための新機能](https://make.wordpress.org/core/2022/05/02/new-features-for-working-with-patterns-and-themes-in-wordpress-6-0/)
+- 📰 [パターンファーストの考え方でテーマを作成する](https://developer.wordpress.org/news/2022/11/creating-themes-from-a-pattern-first-mindset/)
+
+### Block locking
+
+- 📄 [エディター体験のキュレーション](https://developer.wordpress.org/block-editor/how-to-guides/curating-the-editor-experience/)
+- 💻 [コンテンツのみの編集とその他のロックに関するアップデート](https://make.wordpress.org/core/2022/10/11/content-locking-features-and-updates/)
+- 💻 [WordPress 6.0 でのブロックロック設定について](https://make.wordpress.org/core/2022/05/05/block-locking-settings-in-wordpress-6-0/)
+
+### テーマの配布
+
+- 📚 [WordPress のリポジトリにテーマをアップロードする](https://learn.wordpress.org/lesson-plan/upload-a-theme-to-the-wordpress-repository/)
+- 💻 [WordPress 6.1 での「Update URI」テーマヘッダーの導入について](https://make.wordpress.org/core/2022/10/06/introducing-update-uri-theme-header-in-wordpress-6-1/)
+
+### でも、ちょっと待って...まだあるんです!
+
+- 📄 [子テーマ](https://developer.wordpress.org/themes/advanced-topics/child-themes/)
+- 💻 [WordPress 5.8 でのブロックスタイルの読み込み強化](https://make.wordpress.org/core/2021/07/01/block-styles-loading-enhancements-in-wordpress-5-8/)
+- 📄 [アクセシビリティとブロックテーマ](https://developer.wordpress.org/themes/block-themes/accessibility/)
+- 📄 [国際化とブロックテーマ](https://developer.wordpress.org/themes/block-themes/internationalization/)
+- 💻 [WordPress 6.0 でのテーマエクスポート](https://make.wordpress.org/core/2022/05/02/theme-export-in-wordpress-6-0/)
