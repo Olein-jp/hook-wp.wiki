@@ -1,4 +1,6 @@
-# 原文
+# How to lock blocks and templates
+
+## 原文
 
 [https://fullsiteediting.com/how-to-lock-blocks-and-templates/](https://fullsiteediting.com/how-to-lock-blocks-and-templates/)
 
