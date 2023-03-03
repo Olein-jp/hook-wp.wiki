@@ -31,3 +31,125 @@
 ロックされたブロックは、ツールバーやリストビューのアイコンで確認することができる。
 
 ![image](https://user-images.githubusercontent.com/28924629/222747635-480e22ed-1181-49c9-b5fd-4b4cc329c75b.png)
+
+単一のブロックをロックするには、ブロックを選択し、ブロックツールバーの省略記号メニューからオプションモーダルを開きます。そして、ロックメニューを選択します。
+
+画像
+
+全てをロック、移動禁止、削除禁止から選択します。
+
+画像
+
+グループ、カバー、カラムといったコンテナブロックの内側のブロックをロックすることができます。これら３つのブロックについては、ブロックモーダルの中に「内側の全てのブロックに適応」という４番目のオプションがあります。
+
+画像
+
+### テンプレートやブロックパターンで１つのブロックをロックする方法
+
+テーマ開発者は、ブロックパターン、テンプレートパーツ、テンプレートで、コードでブロックをロックすることができます。
+
+ブロックのコメントに追加する必要がある属性は、ロックと呼ばれます。そのオプションは以下の通り。
+
+- move : ユーザーがブロックを移動できないようにする（ `true` or `false` ）
+- remove : ユーザーがブロックを削除できないようにする（ `true` or `false` ）
+
+```html
+<!-- wp:heading {"lock":{"move":true,"remove":true}} -->
+<h2>Heading two<br /></h2>
+<!-- /wp:heading -->
+```
+
+### 複数のインナーブロックをロックする方法
+
+内側のブロックをロックするには、テンプレートロックと呼ばれるものを使用する必要があります。
+
+- `templateLock` とは、HTML テンプレートファイルやブロックパターンの内部で使用されます。
+- `template_lock` は、カスタム投稿タイプのブロックテンプレートをロックしたいときに使用します。
+
+テンプレートロックは、`true` や `false` の値を使用しません。その代わりに、オプションは以下の通りです。
+
+- `all` : ユーザーが新しいブロックを挿入したり、ブロックを移動したり、削除したりできないようにします。
+- `insert` : ユーザーがブロックを挿入または削除できないようにします。
+- `contentOnly` : ユーザーがコンテンツ（テキストとメディア）を編集することのみを許可します
+
+#### HTML ファイルやパターンの内部ブロックをロックする
+
+テーマ開発者は、グループ、カバー、カラムブロックのブロック属性として `templateLock` を使用できます。これらは、サポートされている唯一のブロックです。
+
+```html
+<!-- wp:group {"templateLock":"all","lock":{"move":true,"remove":true}} -->
+<div class="wp-block-group"></div>
+<!-- /wp:group -->
+```
+
+#### カスタム投稿タイプのテンプレートをロックする
+
+カスタム投稿タイプを登録する際に、ブロックテンプレートを登録する機能があります。このトピックについては、レッスン「[Creating templates for custom post type](https://fullsiteediting.com/lessons/creating-block-templates-for-custom-post-types/)」で詳しく説明しています。
+
+`template_lock` は `register_post_type()` の引数です。
+
+```php
+function myplugin_register_book_post_type() {
+  $args = array(
+    'public' => true,
+    'label'  => 'Books',
+    'show_in_rest' => true,
+    'template' => array(
+      array( 'core/image', array(
+        'align' => 'left',
+      ) ),
+      array( 'core/heading', array(
+        'placeholder' => 'Add Author...',
+      ) ),
+      array( 'core/paragraph', array(
+        'placeholder' => 'Add Description...',
+        'lock' => array(
+          'move'   => true,
+          'remove' => true,
+        ),
+      ) ),
+    ),
+    template_lock => 'insert';
+  );
+  register_post_type( 'book', $args );
+}
+add_action( 'init', 'myplugin_register_book_post_type' );
+```
+
+**注意事項**
+`lock` は１つのブロックをロックします。 `templateLock` は内側のブロックをロックします。
+
+### ユーザーがブロックのロックを解除できないようにする方法
+
+ブロックのロックとアンロックを行うユーザー、ユーザー権限もしくはケーパビリティを指定するには、 `block_editor_settings_all` フィルタを使用する必要があります。
+
+このフィルタは、テーマの `functions.php` ファイルに追記することができます。
+
+フィルタリングする設定は `canLockBlocks` と呼ばれ、`true` または `false` の値を受け取ります。
+
+`true` は、ユーザーがブロックのロックとアンロックをできることを意味し、`false` はユーザーがロックとアンロックをできないことを意味します。デフォルトでは `true` です。
+
+```php
+add_filter(
+	'block_editor_settings_all',
+	static function( $settings, $context ) {
+		// Allow for the Editor role and above.
+		$settings['canLockBlocks'] = current_user_can( 'delete_others_posts' );
+
+		// Only enable for specific user(s).
+		$user = wp_get_current_user();
+		if ( in_array( $user->user_email, array( 'user@example.com' ), true ) ) {
+			$settings['canLockBlocks'] = false;
+		}
+
+		// Disable for posts/pages.
+		if ( $context->post && $context->post->post_type === 'page' ) {
+			$settings['canLockBlocks'] = false;
+		}
+
+		return $settings;
+	},
+	10,
+	2
+);
+```
